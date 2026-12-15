@@ -1,0 +1,52 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.nileprojects.tireanalyzer'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.nileprojects.tireanalyzer"
+        minSdk 29          // Android 10 and newer
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+    }
+
+    // Fixed key kept in the project, so every new APK installs as an UPDATE
+    // over the old one (your saved scans and settings stay on the phone).
+    signingConfigs {
+        release {
+            storeFile file('../keystore/tire-analyzer.jks')
+            storePassword 'NileTire2026'
+            keyAlias 'tireanalyzer'
+            keyPassword 'NileTire2026'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        debug {
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    // index.html is large; keep assets uncompressed-friendly
+    androidResources {
+        noCompress 'woff2'
+    }
+}
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.11.0'
+    implementation 'androidx.core:core:1.13.1'
+}
